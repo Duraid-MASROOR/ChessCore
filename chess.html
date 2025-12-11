@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="chess.css">
+    <title>Chess</title>
+</head>
+<body>
+
+    <div class="container">
+
+        <header>
+            <h1>ChessCore</h1>
+            <div id="mode-select">
+                <button id="playComputer">Play vs Computer</button>
+                <button id="playHuman">Multiplayer</button>
+            </div>
+        </header>
+
+        <!-- MAIN ROW: board (left) + info panel (right) -->
+        <div class="game-container">
+
+            <!-- LEFT SIDE: CLOCKS + BOARD (grouped as one column) -->
+            <div class="board-section">
+
+                <!-- TOP CLOCK (BLACK) -->
+                <div class="board-top">
+                    <div id="black-clock" class="clock hidden">
+                        <div class="clock-label">Black</div>
+                        <div class="clock-time" id="black-time">10:00</div>
+                    </div>
+                </div>
+
+                <!-- CHESS BOARD -->
+                <div class="board-container">
+
+                    <div id="chess-board"></div>
+
+                    <div class="file-coordinates coordinates">
+                        <span>a</span><span>b</span><span>c</span><span>d</span><span>e</span>
+                        <span>f</span><span>g</span><span>h</span>
+                    </div>
+
+                    <div class="rank-coordinates coordinates">
+                        <span>8</span><span>7</span><span>6</span><span>5</span>
+                        <span>4</span><span>3</span><span>2</span><span>1</span>
+                    </div>
+
+                </div>
+
+                <!-- BOTTOM CLOCK (WHITE) -->
+                <div class="board-bottom">
+                    <div id="white-clock" class="clock hidden">
+                        <div class="clock-label">White</div>
+                        <div class="clock-time" id="white-time">10:00</div>
+                    </div>
+                </div>
+
+            </div> <!-- end board-section -->
+
+
+            <!-- RIGHT SIDE PANEL -->
+            <div class="game-info">
+
+                <div class="status">
+                    <h2>Game Status</h2>
+                    <p id="turn-indicator">White's Turn</p>
+                    <p id="game-status">Game in progress</p>
+                </div>
+
+                <div class="captured-pieces">
+                    <h3>Captured Pieces</h3>
+
+                    <div class="captured-white">
+                        <span>White:</span>
+                        <div id="captured-white"></div>
+                    </div>
+
+                    <div class="captured-black">
+                        <span>Black:</span>
+                        <div id="captured-black"></div>
+                    </div>
+                </div>
+
+                <div class="controls">
+                    <button id="new-game">New Game</button>
+                    <button id="undo-move">Undo Move</button>
+                </div>
+
+            </div> <!-- end game-info -->
+
+        </div> <!-- end game-container -->
+
+
+        <!-- MOVE HISTORY (full width below everything) -->
+        <div class="move-history">
+            <h3>Move History</h3>
+            <div class="moves" id="move-history"></div>
+        </div>
+
+    </div> <!-- end container -->
+
+    <script src="chess.js"></script>
+</body>
+</html>
